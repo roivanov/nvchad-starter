@@ -12,6 +12,24 @@ return {
       require "configs.lspconfig"
     end,
   },
+  {
+    "nvim-telescope/telescope.nvim",
+    opts = function(_, opts)
+      opts.defaults = opts.defaults or {}
+      opts.defaults.file_ignore_patterns = opts.defaults.file_ignore_patterns or {}
+
+      vim.list_extend(opts.defaults.file_ignore_patterns, {
+        "%.git/",
+      })
+
+      opts.pickers = opts.pickers or {}
+      opts.pickers.find_files = opts.pickers.find_files or {}
+
+      -- Show dotfiles in <leader>ff, but ignore .git/
+      opts.pickers.find_files.hidden = true
+    end,
+  },
+
 
   -- test new blink
   -- { import = "nvchad.blink.lazyspec" },
