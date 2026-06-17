@@ -1,5 +1,6 @@
 vim.g.base46_cache = vim.fn.stdpath "data" .. "/base46/"
 vim.g.mapleader = " "
+--vim.opt.cursorline = true
 
 -- bootstrap lazy and all plugins
 local lazypath = vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
@@ -15,6 +16,11 @@ local lazy_config = require "configs.lazy"
 
 -- load plugins
 require("lazy").setup({
+  -- Status line
+  {
+    'nvim-lualine/lualine.nvim',
+    dependencies = { 'nvim-tree/nvim-web-devicons' }
+  },
   {
     "NvChad/NvChad",
     lazy = false,
@@ -24,6 +30,8 @@ require("lazy").setup({
 
   { import = "plugins" },
 }, lazy_config)
+
+require("lazy").setup({{"nvim-treesitter/nvim-treesitter", build = ":TSUpdate"}})
 
 -- load theme
 dofile(vim.g.base46_cache .. "defaults")
